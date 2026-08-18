@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>≈œ«—… Ê ÕœÌÀ »Ì«‰«  «·„œ«—”</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 650px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #333;
+            font-size: 15px;
+        }
+
+        select, input[type="text"], textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #1e293b;
+            background-color: #f8fafc;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        select:focus, input[type="text"]:focus, textarea:focus {
+            border-color: #2563eb;
+            background-color: #ffffff;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+        }
+
+        select:disabled, input:disabled, textarea:disabled {
+            background-color: #f1f5f9;
+            cursor: not-allowed;
+            border-color: #e2e8f0;
+            color: #475569;
+        }
+
+        .data-card {
+            margin-top: 25px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+            display: none;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .data-header {
+            background-color: #2563eb;
+            color: #ffffff;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #ffffff;
+        }
+
+        .data-table th, .data-table td {
+            padding: 10px 15px;
+            text-align: right;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 14px;
+        }
+
+        .data-table th {
+            background-color: #f8fafc;
+            color: #475569;
+            width: 35%;
+            font-weight: 600;
+        }
+
+        .actions-bar {
+            padding: 15px;
+            background-color: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+
+        .btn {
+            padding: 9px 18px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-edit { background-color: #0284c7; color: white; }
+        .btn-edit:hover { background-color: #0369a1; }
+
+        .btn-save { background-color: #16a34a; color: white; display: none; }
+        .btn-save:hover { background-color: #15803d; }
+
+        .btn-cancel { background-color: #64748b; color: white; display: none; }
+        .btn-cancel:hover { background-color: #475569; }
+
+        .alert-success {
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #dcfce7;
+            color: #15803d;
+            border: 1px solid #bbf7d0;
+            border-radius: 6px;
+            display: none;
+            text-align: center;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- ﬁ«∆„… «·≈œ«—… -->
+        <div class="form-group">
+            <label for="departmentSelect">1. «Œ — «·≈œ«—… «· ⁄·Ì„Ì…:</label>
+            <select id="departmentSelect">
+                <option value="" disabled selected>-- «Œ — «·≈œ«—… --</option>
+            </select>
+        </div>
+
+        <!-- ﬁ«∆„… «·„œ—”… -->
+        <div class="form-group">
+            <label for="schoolSelect">2. «Œ — «·„œ—”…:</label>
+            <select id="schoolSelect" disabled>
+                <option value="" disabled selected>-- «Œ — «·≈œ«—… √Ê·« --</option>
+            </select>
+        </div>
+
+        <!-- ﬂ«—  »Ì«‰«  «·„œ—”… Êﬁ«»·Ì… «· ⁄œÌ· -->
+        <div id="dataCard" class="data-card">
+            <div class="data-header">
+                <span id="schoolTitle"> ›«’Ì· «·„œ—”…</span>
+                <span id="modeBadge" style="font-size: 12px; font-weight: normal; background: rgba(255,255,255,0.2); padding: 3px 8px; border-radius: 4px;">Ê÷⁄ «·⁄—÷</span>
+            </div>
+
+            <form id="schoolForm">
+                <table class="data-table">
+                    <tbody>
+                        <tr>
+                            <th>«·—ﬁ„ «· ⁄—Ì›Ì:</th>
+                            <td><input type="text" id="val-id" disabled></td>
+                        </tr>
+                        <tr>
+                            <th>ﬂÊœ «·≈Õ’«¡:</th>
+                            <td><input type="text" id="val-code" disabled></td>
+                        </tr>
+                        <tr>
+                            <th>„Êﬁ› «· ·Ì›Ê‰:</th>
+                            <td><input type="text" id="val-phoneStatus" disabled></td>
+                        </tr>
+                        <tr>
+                            <th>—ﬁ„ «· ·Ì›Ê‰:</th>
+                            <td><input type="text" id="val-phoneNum" disabled></td>
+                        </tr>
+                        <tr>
+                            <th>S/N:</th>
+                            <td><input type="text" id="val-sn" disabled></td>
+                        </tr>
+                        <tr>
+                            <th>MAC Address:</th>
+                            <td><input type="text" id="val-mac" disabled></td>
+                        </tr>
+                        <tr>
+                            <th>„·«ÕŸ« :</th>
+                            <td><input type="text" id="val-notes" disabled></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="actions-bar">
+                    <button type="button" id="btnEdit" class="btn btn-edit"> ⁄œÌ· «·»Ì«‰« </button>
+                    <button type="button" id="btnSave" class="btn btn-save">Õ›Ÿ «· €Ì—« </button>
+                    <button type="button" id="btnCancel" class="btn btn-cancel">≈·€«¡</button>
+                </div>
+            </form>
+        </div>
+
+        <div id="alertSuccess" class="alert-success"> „  ÕœÌÀ «·»Ì«‰«  »‰Ã«Õ ›Ì «·–«ﬂ—…!</div>
+    </div>
+
+    <script>
+        // ﬁ«⁄œ… «·»Ì«‰«  «·„Œ“‰… ﬂ‹ Object ﬁ«»· ·· ⁄œÌ· Ê«· ÕœÌÀ
+        const db = {
+            "‘»—«ŒÌ ": {
+                "‘»—«ŒÌ  «·À«‰ÊÌ… »‰« ": { "id": "1813591", "code": "18001622", "phoneStatus": "·« Ì⁄„·", "phoneNum": "8776", "sn": "WZP22310XP6", "mac": "00AA6E21C068", "notes": "" }
+            },
+            "ﬂÊ„ Õ„«œ…": {
+                "⁄»œ«·Ê«Õœ «·»”Ê„Ï «·À«‰ÊÌ…": { "id": "1802304", "code": "320104720", "phoneStatus": "·« Ì⁄„·", "phoneNum": "7781", "sn": "wzp323341byx", "mac": "d4ad717a1e7a", "notes": "„”ÕÊ» ÃÂ«“ «·«” »·«Ì“— ÊÊÕœ «·UBS" },
+                "«·‘ÂÌœ „ÃœÏ Õ—Õ‘  «·À«‰Ê»… »‰« ": { "id": "1802239", "code": "18025937", "phoneStatus": "·« Ì⁄„·", "phoneNum": "8042", "sn": "WZP22440NRX", "mac": "D4AD717AB91F", "notes": "" },
+                "«·‘ÂÌœ ⁄ÿÌ… „»—Êﬂ «·À«‰ÊÌ… »‰« ": { "id": "1807855", "code": "320643843", "phoneStatus": "·« Ì⁄„·", "phoneNum": "897", "sn": "WZP2244ONQN", "mac": "D4AD717AB8F4", "notes": "" },
+                "«·ÕœÌ‰ «·À«‰ÊÌ… «·„‘ —ﬂ…": { "id": "1823392", "code": "18005780", "phoneStatus": "Ì⁄„· ·ﬂ‰Â „⁄ÿ·", "phoneNum": "8083", "sn": "WZP22440NR1", "mac": "D4AD717AB901", "notes": "" }
+            },
+            "»‰œ— ﬂ›— «·œÊ«—": {
+                "ﬂ›— «·œÊ«— «·À«‰ÊÌ… »‰« ": { "id": "1808798", "code": "18025883", "phoneStatus": "„⁄ÿ·", "phoneNum": "8785", "sn": "WZP22450KCD", "mac": "D4AD717B8615", "notes": "" },
+                "’·«Õ ”«·„ «·À«‰ÊÌ… »‰Ì‰": { "id": "1812558", "code": "18025870", "phoneStatus": "„⁄ÿ·", "phoneNum": "8773", "sn": "WZP22450KHO", "mac": "D4AD717B86B2", "notes": "" },
+                "«·»Ì÷« «·À«‰ÊÌ… «·„‘ —ﬂ…": { "id": "1812600", "code": "18025897", "phoneStatus": "„⁄ÿ·", "phoneNum": "9810", "sn": "WZP22450K9Z", "mac": "D4AD717B85C3", "notes": "Œ«—Ã «·„‰ŸÊ„…" },
+                "«·”⁄—«‰Ì… «·À«‰ÊÌ… «·„‘ —ﬂ…": { "id": "1808826", "code": "18005715", "phoneStatus": "Ì⁄„·", "phoneNum": "9789", "sn": "WZP22450KBO", "mac": "D4AD717B85E6", "notes": "" },
+                "⁄„—»‰ «·Œÿ«» «·—”„Ì… ·€« ": { "id": "1805716", "code": "18098221", "phoneStatus": "Ì⁄„·", "phoneNum": "9859", "sn": "WZP22450KBX", "mac": "D4AD717B8605", "notes": "" }
+            }
+        };
+
+        const deptSelect = document.getElementById('departmentSelect');
+        const schoolSelect = document.getElementById('schoolSelect');
+        const dataCard = document.getElementById('dataCard');
+        const schoolTitle = document.getElementById('schoolTitle');
+        const modeBadge = document.getElementById('modeBadge');
+        const alertSuccess = document.getElementById('alertSuccess');
+
+        const fields = ['id', 'code', 'phoneStatus', 'phoneNum', 'sn', 'mac', 'notes'];
+        const btnEdit = document.getElementById('btnEdit');
+        const btnSave = document.getElementById('btnSave');
+        const btnCancel = document.getElementById('btnCancel');
+
+        //  ⁄»∆… «·≈œ«—« 
+        Object.keys(db).forEach(dept => {
+            const option = document.createElement('option');
+            option.value = dept;
+            option.textContent = dept;
+            deptSelect.appendChild(option);
+        });
+
+        // «Œ Ì«— «·≈œ«—…
+        deptSelect.addEventListener('change', function() {
+            schoolSelect.innerHTML = '<option value="" disabled selected>-- «Œ — «·„œ—”… --</option>';
+            schoolSelect.disabled = false;
+            
+            Object.keys(db[this.value]).forEach(school => {
+                const option = document.createElement('option');
+                option.value = school;
+                option.textContent = school;
+                schoolSelect.appendChild(option);
+            });
+
+            dataCard.style.display = 'none';
+            toggleEditMode(false);
+        });
+
+        // «Œ Ì«— «·„œ—”…
+        schoolSelect.addEventListener('change', function() {
+            loadSchoolData();
+            dataCard.style.display = 'block';
+            toggleEditMode(false);
+        });
+
+        function loadSchoolData() {
+            const info = db[deptSelect.value][schoolSelect.value];
+            schoolTitle.textContent = schoolSelect.value;
+            fields.forEach(f => {
+                document.getElementById(`val-${f}`).value = info[f] || '';
+            });
+        }
+
+        function toggleEditMode(isEditing) {
+            fields.forEach(f => {
+                document.getElementById(`val-${f}`).disabled = !isEditing;
+            });
+
+            if (isEditing) {
+                btnEdit.style.display = 'none';
+                btnSave.style.display = 'inline-block';
+                btnCancel.style.display = 'inline-block';
+                modeBadge.textContent = 'Ê÷⁄ «· ⁄œÌ·';
+                modeBadge.style.background = '#f59e0b';
+            } else {
+                btnEdit.style.display = 'inline-block';
+                btnSave.style.display = 'none';
+                btnCancel.style.display = 'none';
+                modeBadge.textContent = 'Ê÷⁄ «·⁄—÷';
+                modeBadge.style.background = 'rgba(255,255,255,0.2)';
+            }
+        }
+
+        // “— «· ⁄œÌ·
+        btnEdit.addEventListener('click', () => toggleEditMode(true));
+
+        // “— «·≈·€«¡
+        btnCancel.addEventListener('click', () => {
+            loadSchoolData();
+            toggleEditMode(false);
+        });
+
+        // “— «·Õ›Ÿ
+        btnSave.addEventListener('click', () => {
+            const selectedDept = deptSelect.value;
+            const selectedSchool = schoolSelect.value;
+
+            //  ÕœÌÀ «·ﬂ«∆‰ ›Ì «·–«ﬂ—…
+            fields.forEach(f => {
+                db[selectedDept][selectedSchool][f] = document.getElementById(`val-${f}`).value;
+            });
+
+            toggleEditMode(false);
+            
+            // ≈ŸÂ«— ≈‘⁄«— «·Õ›Ÿ
+            alertSuccess.style.display = 'block';
+            setTimeout(() => { alertSuccess.style.display = 'none'; }, 3000);
+        });
+    </script>
+
+</body>
+</html>
