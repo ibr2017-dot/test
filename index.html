@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ลฯวัษ ๆสอฯํห ศํวไวส วแใฯวัำ</title>
+    <title>ุฅุฏุงุฑุฉ ูุชุญุฏูุซ ุจูุงูุงุช ุงูู…ุฏุงุฑุณ</title>
     <style>
         * {
             box-sizing: border-box;
@@ -150,46 +150,46 @@
 <body>
 
     <div class="container">
-        <!-- Þวฦใษ วแลฯวัษ -->
+        <!-- ูุงุฆู…ุฉ ุงูุฅุฏุงุฑุฉ -->
         <div class="form-group">
-            <label for="departmentSelect">1. วฮสั วแลฯวัษ วแสฺแํใํษ:</label>
+            <label for="departmentSelect">1. ุงุฎุชุฑ ุงูุฅุฏุงุฑุฉ ุงูุชุนููู…ูุฉ:</label>
             <select id="departmentSelect">
-                <option value="" disabled selected>-- วฮสั วแลฯวัษ --</option>
+                <option value="" disabled selected>-- ุงุฎุชุฑ ุงูุฅุฏุงุฑุฉ --</option>
             </select>
         </div>
 
-        <!-- Þวฦใษ วแใฯัำษ -->
+        <!-- ูุงุฆู…ุฉ ุงูู…ุฏุฑุณุฉ -->
         <div class="form-group">
-            <label for="schoolSelect">2. วฮสั วแใฯัำษ:</label>
+            <label for="schoolSelect">2. ุงุฎุชุฑ ุงูู…ุฏุฑุณุฉ:</label>
             <select id="schoolSelect" disabled>
-                <option value="" disabled selected>-- วฮสั วแลฯวัษ รๆแว๐ --</option>
+                <option value="" disabled selected>-- ุงุฎุชุฑ ุงูุฅุฏุงุฑุฉ ุฃููุงู --</option>
             </select>
         </div>
 
-        <!-- ฿วัส ศํวไวส วแใฯัำษ ๆÞวศแํษ วแสฺฯํแ -->
+        <!-- ูุงุฑุช ุจูุงูุงุช ุงูู…ุฏุฑุณุฉ ููุงุจููุฉ ุงูุชุนุฏูู -->
         <div id="dataCard" class="data-card">
             <div class="data-header">
-                <span id="schoolTitle">สÝวีํแ วแใฯัำษ</span>
-                <span id="modeBadge" style="font-size: 12px; font-weight: normal; background: rgba(255,255,255,0.2); padding: 3px 8px; border-radius: 4px;">ๆึฺ วแฺัึ</span>
+                <span id="schoolTitle">ุชูุงุตูู ุงูู…ุฏุฑุณุฉ</span>
+                <span id="modeBadge" style="font-size: 12px; font-weight: normal; background: rgba(255,255,255,0.2); padding: 3px 8px; border-radius: 4px;">ูุถุน ุงูุนุฑุถ</span>
             </div>
 
             <form id="schoolForm">
                 <table class="data-table">
                     <tbody>
                         <tr>
-                            <th>วแัÞใ วแสฺัํÝํ:</th>
+                            <th>ุงูุฑูู… ุงูุชุนุฑููู:</th>
                             <td><input type="text" id="val-id" disabled></td>
                         </tr>
                         <tr>
-                            <th>฿ๆฯ วแลอีวม:</th>
+                            <th>ููุฏ ุงูุฅุญุตุงุก:</th>
                             <td><input type="text" id="val-code" disabled></td>
                         </tr>
                         <tr>
-                            <th>ใๆÞÝ วแสแํÝๆไ:</th>
+                            <th>ู…ููู ุงูุชููููู:</th>
                             <td><input type="text" id="val-phoneStatus" disabled></td>
                         </tr>
                         <tr>
-                            <th>ัÞใ วแสแํÝๆไ:</th>
+                            <th>ุฑูู… ุงูุชููููู:</th>
                             <td><input type="text" id="val-phoneNum" disabled></td>
                         </tr>
                         <tr>
@@ -201,41 +201,41 @@
                             <td><input type="text" id="val-mac" disabled></td>
                         </tr>
                         <tr>
-                            <th>ใแวอูวส:</th>
+                            <th>ู…ูุงุญุธุงุช:</th>
                             <td><input type="text" id="val-notes" disabled></td>
                         </tr>
                     </tbody>
                 </table>
 
                 <div class="actions-bar">
-                    <button type="button" id="btnEdit" class="btn btn-edit">สฺฯํแ วแศํวไวส</button>
-                    <button type="button" id="btnSave" class="btn btn-save">อÝู วแสÛํัวส</button>
-                    <button type="button" id="btnCancel" class="btn btn-cancel">ลแÛวม</button>
+                    <button type="button" id="btnEdit" class="btn btn-edit">ุชุนุฏูู ุงูุจูุงูุงุช</button>
+                    <button type="button" id="btnSave" class="btn btn-save">ุญูุธ ุงูุชุบูุฑุงุช</button>
+                    <button type="button" id="btnCancel" class="btn btn-cancel">ุฅูุบุงุก</button>
                 </div>
             </form>
         </div>
 
-        <div id="alertSuccess" class="alert-success">สใ สอฯํห วแศํวไวส ศไฬวอ Ýํ วแะว฿ัษ!</div>
+        <div id="alertSuccess" class="alert-success">ุชู… ุชุญุฏูุซ ุงูุจูุงูุงุช ุจูุฌุงุญ ูู ุงูุฐุงูุฑุฉ!</div>
     </div>
 
     <script>
-        // Þวฺฯษ วแศํวไวส วแใฮาไษ ฿Ü Object Þวศแ แแสฺฯํแ ๆวแสอฯํห
+        // ูุงุนุฏุฉ ุงูุจูุงูุงุช ุงูู…ุฎุฒูุฉ ูู€ Object ูุงุจู ููุชุนุฏูู ูุงูุชุญุฏูุซ
         const db = {
-            "ิศัวฮํส": {
-                "ิศัวฮํส วแหวไๆํษ ศไวส": { "id": "1813591", "code": "18001622", "phoneStatus": "แว ํฺใแ", "phoneNum": "8776", "sn": "WZP22310XP6", "mac": "00AA6E21C068", "notes": "" }
+            "ุดุจุฑุงุฎูุช": {
+                "ุดุจุฑุงุฎูุช ุงูุซุงูููุฉ ุจูุงุช": { "id": "1813591", "code": "18001622", "phoneStatus": "ูุง ูุนู…ู", "phoneNum": "8776", "sn": "WZP22310XP6", "mac": "00AA6E21C068", "notes": "" }
             },
-            "฿ๆใ อใวฯษ": {
-                "ฺศฯวแๆวอฯ วแศำๆใ์ วแหวไๆํษ": { "id": "1802304", "code": "320104720", "phoneStatus": "แว ํฺใแ", "phoneNum": "7781", "sn": "wzp323341byx", "mac": "d4ad717a1e7a", "notes": "ใำอๆศ ฬๅวา วแวำสศแวําั ๆๆอฯ วแUBS" },
-                "วแิๅํฯ ใฬฯ์ อัอิ  วแหวไๆศษ ศไวส": { "id": "1802239", "code": "18025937", "phoneStatus": "แว ํฺใแ", "phoneNum": "8042", "sn": "WZP22440NRX", "mac": "D4AD717AB91F", "notes": "" },
-                "วแิๅํฯ ฺุํษ ใศัๆ฿ วแหวไๆํษ ศไวส": { "id": "1807855", "code": "320643843", "phoneStatus": "แว ํฺใแ", "phoneNum": "897", "sn": "WZP2244ONQN", "mac": "D4AD717AB8F4", "notes": "" },
-                "วแอฯํไ วแหวไๆํษ วแใิสั฿ษ": { "id": "1823392", "code": "18005780", "phoneStatus": "ํฺใแ แ฿ไๅ ใฺุแ", "phoneNum": "8083", "sn": "WZP22440NR1", "mac": "D4AD717AB901", "notes": "" }
+            "ููู… ุญู…ุงุฏุฉ": {
+                "ุนุจุฏุงููุงุญุฏ ุงูุจุณูู…ู ุงูุซุงูููุฉ": { "id": "1802304", "code": "320104720", "phoneStatus": "ูุง ูุนู…ู", "phoneNum": "7781", "sn": "wzp323341byx", "mac": "d4ad717a1e7a", "notes": "ู…ุณุญูุจ ุฌูุงุฒ ุงูุงุณุชุจูุงูุฒุฑ ููุญุฏ ุงูUBS" },
+                "ุงูุดููุฏ ู…ุฌุฏู ุญุฑุญุด  ุงูุซุงููุจุฉ ุจูุงุช": { "id": "1802239", "code": "18025937", "phoneStatus": "ูุง ูุนู…ู", "phoneNum": "8042", "sn": "WZP22440NRX", "mac": "D4AD717AB91F", "notes": "" },
+                "ุงูุดููุฏ ุนุทูุฉ ู…ุจุฑูู ุงูุซุงูููุฉ ุจูุงุช": { "id": "1807855", "code": "320643843", "phoneStatus": "ูุง ูุนู…ู", "phoneNum": "897", "sn": "WZP2244ONQN", "mac": "D4AD717AB8F4", "notes": "" },
+                "ุงูุญุฏูู ุงูุซุงูููุฉ ุงูู…ุดุชุฑูุฉ": { "id": "1823392", "code": "18005780", "phoneStatus": "ูุนู…ู ูููู ู…ุนุทู", "phoneNum": "8083", "sn": "WZP22440NR1", "mac": "D4AD717AB901", "notes": "" }
             },
-            "ศไฯั ฿Ýั วแฯๆวั": {
-                "฿Ýั วแฯๆวั วแหวไๆํษ ศไวส": { "id": "1808798", "code": "18025883", "phoneStatus": "ใฺุแ", "phoneNum": "8785", "sn": "WZP22450KCD", "mac": "D4AD717B8615", "notes": "" },
-                "ีแวอ ำวแใ วแหวไๆํษ ศไํไ": { "id": "1812558", "code": "18025870", "phoneStatus": "ใฺุแ", "phoneNum": "8773", "sn": "WZP22450KHO", "mac": "D4AD717B86B2", "notes": "" },
-                "วแศํึว วแหวไๆํษ วแใิสั฿ษ": { "id": "1812600", "code": "18025897", "phoneStatus": "ใฺุแ", "phoneNum": "9810", "sn": "WZP22450K9Z", "mac": "D4AD717B85C3", "notes": "ฮวัฬ วแใไูๆใษ" },
-                "วแำฺัวไํษ วแหวไๆํษ วแใิสั฿ษ": { "id": "1808826", "code": "18005715", "phoneStatus": "ํฺใแ", "phoneNum": "9789", "sn": "WZP22450KBO", "mac": "D4AD717B85E6", "notes": "" },
-                "ฺใัศไ วแฮุวศ วแัำใํษ แÛวส": { "id": "1805716", "code": "18098221", "phoneStatus": "ํฺใแ", "phoneNum": "9859", "sn": "WZP22450KBX", "mac": "D4AD717B8605", "notes": "" }
+            "ุจูุฏุฑ ููุฑ ุงูุฏูุงุฑ": {
+                "ููุฑ ุงูุฏูุงุฑ ุงูุซุงูููุฉ ุจูุงุช": { "id": "1808798", "code": "18025883", "phoneStatus": "ู…ุนุทู", "phoneNum": "8785", "sn": "WZP22450KCD", "mac": "D4AD717B8615", "notes": "" },
+                "ุตูุงุญ ุณุงูู… ุงูุซุงูููุฉ ุจููู": { "id": "1812558", "code": "18025870", "phoneStatus": "ู…ุนุทู", "phoneNum": "8773", "sn": "WZP22450KHO", "mac": "D4AD717B86B2", "notes": "" },
+                "ุงูุจูุถุง ุงูุซุงูููุฉ ุงูู…ุดุชุฑูุฉ": { "id": "1812600", "code": "18025897", "phoneStatus": "ู…ุนุทู", "phoneNum": "9810", "sn": "WZP22450K9Z", "mac": "D4AD717B85C3", "notes": "ุฎุงุฑุฌ ุงูู…ูุธูู…ุฉ" },
+                "ุงูุณุนุฑุงููุฉ ุงูุซุงูููุฉ ุงูู…ุดุชุฑูุฉ": { "id": "1808826", "code": "18005715", "phoneStatus": "ูุนู…ู", "phoneNum": "9789", "sn": "WZP22450KBO", "mac": "D4AD717B85E6", "notes": "" },
+                "ุนู…ุฑุจู ุงูุฎุทุงุจ ุงูุฑุณู…ูุฉ ูุบุงุช": { "id": "1805716", "code": "18098221", "phoneStatus": "ูุนู…ู", "phoneNum": "9859", "sn": "WZP22450KBX", "mac": "D4AD717B8605", "notes": "" }
             }
         };
 
@@ -251,7 +251,7 @@
         const btnSave = document.getElementById('btnSave');
         const btnCancel = document.getElementById('btnCancel');
 
-        // สฺศฦษ วแลฯวัวส
+        // ุชุนุจุฆุฉ ุงูุฅุฏุงุฑุงุช
         Object.keys(db).forEach(dept => {
             const option = document.createElement('option');
             option.value = dept;
@@ -259,9 +259,9 @@
             deptSelect.appendChild(option);
         });
 
-        // วฮสํวั วแลฯวัษ
+        // ุงุฎุชูุงุฑ ุงูุฅุฏุงุฑุฉ
         deptSelect.addEventListener('change', function() {
-            schoolSelect.innerHTML = '<option value="" disabled selected>-- วฮสั วแใฯัำษ --</option>';
+            schoolSelect.innerHTML = '<option value="" disabled selected>-- ุงุฎุชุฑ ุงูู…ุฏุฑุณุฉ --</option>';
             schoolSelect.disabled = false;
             
             Object.keys(db[this.value]).forEach(school => {
@@ -275,7 +275,7 @@
             toggleEditMode(false);
         });
 
-        // วฮสํวั วแใฯัำษ
+        // ุงุฎุชูุงุฑ ุงูู…ุฏุฑุณุฉ
         schoolSelect.addEventListener('change', function() {
             loadSchoolData();
             dataCard.style.display = 'block';
@@ -299,39 +299,39 @@
                 btnEdit.style.display = 'none';
                 btnSave.style.display = 'inline-block';
                 btnCancel.style.display = 'inline-block';
-                modeBadge.textContent = 'ๆึฺ วแสฺฯํแ';
+                modeBadge.textContent = 'ูุถุน ุงูุชุนุฏูู';
                 modeBadge.style.background = '#f59e0b';
             } else {
                 btnEdit.style.display = 'inline-block';
                 btnSave.style.display = 'none';
                 btnCancel.style.display = 'none';
-                modeBadge.textContent = 'ๆึฺ วแฺัึ';
+                modeBadge.textContent = 'ูุถุน ุงูุนุฑุถ';
                 modeBadge.style.background = 'rgba(255,255,255,0.2)';
             }
         }
 
-        // าั วแสฺฯํแ
+        // ุฒุฑ ุงูุชุนุฏูู
         btnEdit.addEventListener('click', () => toggleEditMode(true));
 
-        // าั วแลแÛวม
+        // ุฒุฑ ุงูุฅูุบุงุก
         btnCancel.addEventListener('click', () => {
             loadSchoolData();
             toggleEditMode(false);
         });
 
-        // าั วแอÝู
+        // ุฒุฑ ุงูุญูุธ
         btnSave.addEventListener('click', () => {
             const selectedDept = deptSelect.value;
             const selectedSchool = schoolSelect.value;
 
-            // สอฯํห วแ฿วฦไ Ýํ วแะว฿ัษ
+            // ุชุญุฏูุซ ุงููุงุฆู ูู ุงูุฐุงูุฑุฉ
             fields.forEach(f => {
                 db[selectedDept][selectedSchool][f] = document.getElementById(`val-${f}`).value;
             });
 
             toggleEditMode(false);
             
-            // ลูๅวั ลิฺวั วแอÝู
+            // ุฅุธูุงุฑ ุฅุดุนุงุฑ ุงูุญูุธ
             alertSuccess.style.display = 'block';
             setTimeout(() => { alertSuccess.style.display = 'none'; }, 3000);
         });
